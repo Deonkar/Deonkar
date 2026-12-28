@@ -21,6 +21,7 @@ Software engineer working on payments, CRM, inventory and AI systems at Amber, a
 
 - [Experience](#experience)
 - [Projects](#projects)
+- [AI SDLC](#ai-sdlc)
 - [Technical skills](#technical-skills)
 - [Articles](#articles)
 - [Education and courses](#education-and-courses)
@@ -57,7 +58,7 @@ Owns five areas from system design to production: payments, pre-sales CRM, VAS C
 
 ### [ParkEase](https://github.com/Deonkar/parkease)
 
-Peer-to-peer parking marketplace for India with driver, owner, valet, washer and admin roles. Solo project, developed with Claude Code as the AI coding agent.
+Peer-to-peer parking marketplace for India with driver, owner, valet, washer and admin roles. Solo project, developed with Claude Code as the AI coding agent (see [AI SDLC](#ai-sdlc)).
 
 - **Stack:** TypeScript, NestJS, PostgreSQL, PostGIS, Drizzle, pg-boss, React Native (Expo), Turborepo
 - **Scope:** 5 apps, 130 HTTP routes, 52 mobile screens, about 86K lines of code
@@ -100,18 +101,42 @@ Visual AI workflow builder with a drag-and-drop canvas and TypeScript code expor
 
 AI operating layer that connects to an existing CRM, with a business knowledge graph and layered memory. Python and FastAPI backend.
 
+## AI SDLC
+
+A development process for personal projects in which AI coding agents do the work in fixed steps, and nothing merges until every step has passed or been explicitly skipped. It runs on Claude Code using custom skills, hooks and a step-tracker plugin.
+
+<img src="assets/ai-sdlc.svg" width="560" alt="AI SDLC diagram with 17 steps in five stages: plan, build, pre-PR gate, merge and after. Requirement, design, API contract and test cases need approval, the security audit blocks the pull request, and merge needs human approval.">
+
+| Stage | Steps | What has to be true to move on |
+|---|---|---|
+| **Plan** | Scope, requirement, design, API contract, test cases | Each document is approved before the next one starts. Test cases are written before code, and each endpoint, form and page has at least one negative case. |
+| **Build** | Failing tests first, then code; local checks | Build, typecheck, lint and tests pass, and each scenario is run for real with its output recorded. |
+| **Pre-PR gate** | Review by a fresh AI agent, live scenario tests, docs, lint, security audit | The reviewer is never the agent that wrote the code. A hook blocks the pull request until a security pass is recorded for that exact commit. |
+| **Merge** | Pull request and CI, preview deploy test, final review, merge | CI is green, the preview deployment is tested, and a human approves the merge. |
+| **After** | Post-deploy check, lessons recorded | Runtime errors and logs are checked, and new findings are added to the project rules for later work. |
+
+Two shorter lanes cover smaller work: **quickfix**, for small changes with a known cause, and **debug**, which needs evidence of the cause before any fix. The pre-PR gate is adapted from the open-source [no-mistakes](https://github.com/kunchenguid/no-mistakes) project.
+
+**Example:** ParkEase was developed with an earlier version of this process, using task specs, a pre-PR gate and CI. The pull request below merged with all 10 checks passing across web, mobile, worker, admin, API and security.
+
+[<img src="assets/parkease-pr-checks.png" width="720" alt="GitHub checks page for ParkEase pull request 32, merged, with 10 checks passing in the web, mobile, worker, admin, api and security workflows">](https://github.com/Deonkar/parkease/pull/32/checks)
+
 ## Technical skills
 
 | Area | Technologies |
 |---|---|
-| **Languages** | Go, Ruby, TypeScript, JavaScript, Python, Java |
-| **Backend** | Ruby on Rails, Node.js, NestJS, Express, FastAPI, Chi, gRPC, SSE, Sidekiq, Resque, Shoryuken |
-| **Architecture** | Distributed systems, microservices, event-driven design, REST, idempotency, caching, system design |
-| **Data** | PostgreSQL, PostGIS, pgvector, query tuning, Redis, Kafka |
-| **AI** | RAG, hybrid search, BM25, cross-encoder reranking, semantic caching, multi-agent systems, text-to-SQL, LLM tool calling, GPT-4o, Gemini |
-| **Frontend** | React, Next.js, React Native, Expo, TanStack Router, TanStack Query, TanStack Form, Vite, Zod, Tailwind CSS |
-| **Cloud and DevOps** | AWS (SQS, S3, RDS, EC2, Lambda), Azure, Docker, Kubernetes, ArgoCD, Jenkins, CI/CD |
-| **Testing and monitoring** | RSpec, Minitest, Jest, Vitest, Playwright, React Testing Library, Testcontainers, k6, Datadog APM, Prometheus, Loki, Sentry |
+| **Languages** | Go, Ruby, TypeScript, JavaScript, Python, Java, SQL, PL/pgSQL, Bash, HTML, CSS |
+| **Backend** | Ruby on Rails, Node.js, NestJS, Express, Fastify, FastAPI, Pydantic, Chi, gRPC, REST, SSE, WebSockets, Socket.IO, Sidekiq, Resque, Shoryuken, pg-boss |
+| **Architecture** | Distributed systems, microservices, event-driven design, transactional outbox, idempotency, caching, system design |
+| **Data** | PostgreSQL, PostGIS, pgvector, Redis, Kafka, Redpanda, MongoDB, Mongoose, MySQL, Drizzle ORM, query tuning |
+| **AI** | RAG, hybrid search, BM25, cross-encoder reranking, semantic caching, multi-agent systems, text-to-SQL, LLM tool calling, LLM evaluation, GPT-4o, Gemini, Jev, Amazon Bedrock, Amazon Kendra, Claude Code |
+| **Frontend** | React, Next.js, TanStack Router, TanStack Query, TanStack Form, React Hook Form, Vite, Webpack, Zod, Tailwind CSS, Ant Design, Radix UI, Material UI, React Flow, Recharts, MapLibre, MDX |
+| **Mobile** | React Native, Expo, Expo Router, Reanimated, FlashList, Firebase Authentication, push notifications |
+| **Cloud and DevOps** | AWS (SQS, S3, RDS, EC2, Lambda, API Gateway, Amplify, SAM), Azure, Vercel, Render, Docker, Docker Compose, Kubernetes, ArgoCD, Jenkins, GitHub Actions, Turborepo, pnpm |
+| **Payments and integrations** | Razorpay, EasyTransfer, Twilio, Plivo, WhatsApp, Cloudinary |
+| **Testing** | RSpec, Minitest, Jest, Vitest, Playwright, React Testing Library, Testcontainers, fast-check, axe-core, Lighthouse CI, k6 |
+| **Monitoring and security** | Datadog APM, OpenTelemetry, Prometheus, Loki, Sentry, gitleaks |
+| **Also used in coursework and smaller projects** | C, C++, PHP, PowerShell, SCSS, Django, EJS, Passport.js |
 
 Currently learning: CQRS and event sourcing, cloud-native architecture, and advanced PostgreSQL query planning.
 
