@@ -1,131 +1,145 @@
-<div align="center">
-
 # Onkar Deokate
 
-**Backend Engineer · Go · Ruby on Rails · PostgreSQL · AWS**
+Software Engineer at Amber | Backend and Full Stack Development | Go, Ruby on Rails, Node.js, PostgreSQL, Redis, Kafka
 
-Performance optimization, event-driven systems, and platforms that stay up.
+[LinkedIn](https://www.linkedin.com/in/onkardeokate/) | [Technical articles](https://dev.to/rakno) | [Contact](#contact)
 
-[![Email](https://img.shields.io/badge/Email-onkardeokate@gmail.com-red?style=flat&logo=gmail)](mailto:onkardeokate@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-onkardeokate-blue?style=flat&logo=linkedin)](https://linkedin.com/in/onkardeokate)
-[![Location](https://img.shields.io/badge/Location-Pune,_India-green?style=flat&logo=google-maps)](https://maps.google.com/?q=Pune,India)
+## Summary
 
-</div>
+Software engineer working on payments, CRM, inventory and AI systems at Amber, a PE-backed student-housing marketplace serving 3M+ students. Full-time since March 2025. Backend-focused full stack experience with Ruby on Rails, Go, Node.js, PostgreSQL, Redis, React and TypeScript.
 
----
+| | |
+|---|---|
+| **Current role** | Software Development Engineer, Amber (March 2025 to present) |
+| **Location** | Pune, India |
+| **Focus areas** | Payments, event-driven systems, PostgreSQL performance, applied AI (RAG, text-to-SQL, multi-agent systems) |
+| **Main languages** | Go, Ruby, TypeScript, JavaScript, Python |
+| **Education** | B.Tech, Computer and Communication Engineering, Manipal University Jaipur (2021 to 2025) |
+| **Open to** | Backend and SDE roles: Pune, Mumbai, Hyderabad, remote, or relocation |
+
+## Contents
+
+- [Experience](#experience)
+- [Projects](#projects)
+- [Technical skills](#technical-skills)
+- [Articles](#articles)
+- [Education and courses](#education-and-courses)
+- [Recognition](#recognition)
+- [Contact](#contact)
 
 ## Experience
 
-### Software Development Engineer / Full-Stack Engineer
-**Mar 2025 – present** · PE-backed PropTech marketplace serving 3M+ students · Pune, hybrid
+### Software Development Engineer, Amber
 
-Platform engineer across five product verticals — Leads, Bookings, Payments, CMS and Inventory — covering backend architecture, database performance, AI integration and internal tooling. Ranked #1 on the company's internal engineering performance system, measured on ticket complexity, delivery rate, cycle time and defect rate.
+March 2025 to present | Pune, India (hybrid)
 
-- **Cut critical API latency by 93%** (6.7s → 450ms) through query optimization, composite indexing, Redis caching and a REST redesign — eliminating production timeouts that were affecting thousands of daily bookings
-- **Led the architecture of a dynamic N-level inventory system**, replacing a rigid three-level hierarchy with a runtime-configurable model where any level can act as the business standard unit, so new accommodation structures onboard without code changes
-- **Built two internal CRM platforms from scratch**, replacing a third-party SaaS dependency: agent assignment engine, Kanban lead pipeline, WhatsApp/email/call communication stack, and a Plivo WebRTC dialer
-- **Shipped a cross-border payment gateway** for India–China transactions, acting as primary technical liaison between company leadership and the payment partner's engineering team
-- **Integrated a Gemini document-verification pipeline** into the booking flow, automating identity and accommodation document checks
-- **Built a booking state machine** with a live dashboard, reducing manual booking intervention by roughly 80%
-- Maintained **99%+ availability** across zero-downtime deployments, with active production incident ownership
+Owns five areas from system design to production: payments, pre-sales CRM, VAS CRM, inventory and the AI platform.
 
-### Earlier
-- **SDE Intern** — Nissan Digital India · Sep – Oct 2024 · React + JavaScript portal work, Excel-to-visualization tooling, Dockerized data layer, Jenkins CI/CD
-- **Cloud Infrastructure & Security Intern** — Celebal Technologies · Jun – Aug 2024 · Azure hub-and-spoke topology, custom DNS forwarding, Azure Firewall routing, SSL offloading on Application Gateway
-- **Networking Intern** — CJSC Babilon-Mobile · Jun – Aug 2023 · SMPP protocol implementation and simulation for telecom messaging
+- **Payments:** developed EasyTransfer, a cross-border payments product that generates INR 2 Cr+ (about $240K) a year. It includes an encrypted gateway client, signed webhooks, KYC-gated currency conversion and an 8-state payment lifecycle.
+- **CRM and AI:** replaced a third-party CRM with a first-party CRM and an AI voice and WhatsApp qualification pipeline. Lead-to-booking conversion increased from 4% to 10%. The pipeline is idempotent across 12+ entry points.
+- **AI platform:** developed hybrid search with pgvector and BM25, cross-encoder reranking, semantic caching, RAG for property questions, and a multi-agent recommendation engine used by sales teams.
+- **API performance:** reduced core API latency from 6.7s to 450ms with composite PostgreSQL indexes, N+1 removal and Redis caching. Separately optimized 13 API endpoints by 42% on average.
+- **Security:** introduced a per-country captcha on a Redis sliding window (100K+ requests a day), which stopped OTP flooding.
+- **Inventory:** redesigned a fixed 3-level hierarchy into a runtime-configurable N-level model.
+- **Campaign engine:** developed an event-driven system for email, WhatsApp, SMS and voice, with retries, rate limiting and quiet hours.
+- **Frontend:** reduced the main create-form path from 1,534ms to 168ms with hover-based route preloading.
 
----
+### Internships
 
-## Selected Projects
+| Role | Company | Period | Work |
+|---|---|---|---|
+| SDE Intern | Nissan Digital India | Sep to Oct 2024 | React and JavaScript portal work, Excel-to-visualization tooling, Docker, Jenkins CI/CD |
+| Cloud Infrastructure and Security Intern | Celebal Technologies | Jun to Aug 2024 | Azure hub-and-spoke networking, DNS forwarding, Azure Firewall routing, SSL offloading |
+| AWS Cloud Intern | Pratinik Infotech | May to Jul 2024 | Serverless RAG chatbot on Amazon Bedrock with Lambda, API Gateway and Kendra, based on an AWS workshop |
+| Networking Intern | CJSC Babilon-Mobile | Jun to Aug 2023 | SMPP protocol implementation and simulation for telecom messaging |
 
-<table>
-<tr>
-<td width="50%" valign="top">
+## Projects
 
-<a href="https://github.com/Deonkar/Aria"><img src="https://opengraph.githubassets.com/1/Deonkar/Aria" alt="Aria CRM" /></a>
+### [ParkEase](https://github.com/Deonkar/parkease)
 
-**Go · Next.js · PostgreSQL · pgvector**
+Peer-to-peer parking marketplace for India with driver, owner, valet, washer and admin roles. Solo project, developed with Claude Code as the AI coding agent.
 
-Student-housing CRM whose AI assistant answers plain-English questions by generating and running **read-only SQL** against a live Postgres database, streaming results over SSE. A schema pipeline keeps the model's view of the database current; the execution path is read-only by construction, so generated SQL can never mutate data.
+- **Stack:** TypeScript, NestJS, PostgreSQL, PostGIS, Drizzle, pg-boss, React Native (Expo), Turborepo
+- **Scope:** 5 apps, 130 HTTP routes, 52 mobile screens, about 86K lines of code
+- **Concurrency:** a PostgreSQL exclusion constraint prevents double-booking. In the load test, 100 drivers racing for 10 slots produce exactly 10 bookings.
+- **Payments:** double-entry ledger in integer paise with a transactional outbox
+- **Performance:** search p95 under 200ms across 10,000 spaces; admin dashboard p95 reduced from 9.8s to 213ms
+- **Tests:** 3,246 unit and 1,080 integration tests, plus Playwright end-to-end tests
+- **Demo:** [app](https://parkease-app-six.vercel.app) | [admin panel](https://parkease-admin.vercel.app) | [website](https://parkease-web-navy.vercel.app)
 
-</td>
-<td width="50%" valign="top">
+### [Aria](https://github.com/Deonkar/Aria)
 
-<a href="https://github.com/Deonkar/txFlow"><img src="https://opengraph.githubassets.com/1/Deonkar/txFlow" alt="TxFlow" /></a>
+Student-housing CRM with an assistant that answers plain-English questions by generating and running read-only SQL on a live PostgreSQL database.
 
-**Kafka · FastAPI · PostgreSQL · Redis**
+- **Stack:** Go (Chi, gRPC, SSE), PostgreSQL, pgvector, Redis, GPT-4o, Next.js
+- **Safety:** the model sees schema metadata only, and generated SQL runs through a read-only execution path
+- **Performance:** 1,223 requests per second at a p99 of 22.5ms with 50 concurrent users (k6)
 
-Payment event orchestrator. One `POST /payment` produces a single Kafka event that five independent consumer groups process — fraud, wallet, notifications, audit, analytics. At-least-once delivery handled properly: retries, Redis-backed deduplication, and a dead-letter queue with its own handler service.
+### [TxFlow](https://github.com/Deonkar/txFlow)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+Event-driven payment orchestrator. One payment request produces a single Kafka event, which five independent consumer groups process: fraud, wallet, notifications, audit and analytics.
 
-<a href="https://github.com/Deonkar/FlowForge"><img src="https://opengraph.githubassets.com/1/Deonkar/FlowForge" alt="FlowForge" /></a>
+- **Stack:** Python, FastAPI, Kafka (Redpanda), PostgreSQL, Redis, Next.js, Docker Compose
+- **Reliability:** per-consumer retries, Redis-backed deduplication and a dead-letter queue with its own handler service
 
-**Next.js · TypeScript · AWS SQS · Drizzle**
+### [Paylane support agent](https://github.com/Deonkar/paylane-support-agent)
 
-Visual AI workflow automation platform. Decoupled event-driven execution over a message bus rather than direct calls, so trigger sources and the consumer scale independently, wrapped in a retry + circuit-breaker resilience layer. Drag-and-drop React Flow canvas, natural-language workflow generation, TypeScript code export, and a plugin system with 11 integrations.
+AI support agent for a fictional fintech app that follows a refund and verification policy, including when a customer pushes back or attempts prompt injection.
 
-</td>
-<td width="50%" valign="top">
+- **Stack:** TypeScript, Gemini, Jev
+- **Design:** code enforces every checkable rule at the tool boundary, before the mock payments API is called
+- **Evaluation:** 12 conversations run 3 times each. All 228 code checks passed; reply tone is a documented weakness. [Evaluation report](https://deonkar.github.io/paylane-support-agent/#/report)
 
-<a href="https://github.com/Deonkar/parkease"><img src="https://opengraph.githubassets.com/1/Deonkar/parkease" alt="ParkEase" /></a>
+### [FlowForge](https://github.com/Deonkar/FlowForge)
 
-**NestJS · PostGIS · Turborepo · Expo**
+Visual AI workflow builder with a drag-and-drop canvas and TypeScript code export. Based on the AI Workflow Builder template and Workflow DevKit.
 
-Peer-to-peer parking marketplace for India: drivers book parking, owners monetise unused slots, valet and car-wash services layer on top. Turborepo monorepo, NestJS on Fastify, PostgreSQL 18 + PostGIS for geospatial search, pg-boss worker with a transactional outbox, Zod contracts shared across API, mobile, admin and OpenAPI.
+- **Stack:** Next.js, TypeScript, React Flow, PostgreSQL, Drizzle
 
-</td>
-</tr>
-</table>
+### Company/OS (in development)
 
-**Currently building — Company/OS:** a plug-and-play AI operating layer that embeds into an existing CRM, with a business knowledge graph and layered memory (global → company → department → user → conversation). LightRAG, Graphiti, LangGraph and Temporal behind a FastAPI backend.
+AI operating layer that connects to an existing CRM, with a business knowledge graph and layered memory. Python and FastAPI backend.
 
----
+## Technical skills
 
-## Tech Stack
+| Area | Technologies |
+|---|---|
+| **Languages** | Go, Ruby, TypeScript, JavaScript, Python, Java |
+| **Backend** | Ruby on Rails, Node.js, NestJS, Express, FastAPI, Chi, gRPC, SSE, Sidekiq, Resque, Shoryuken |
+| **Architecture** | Distributed systems, microservices, event-driven design, REST, idempotency, caching, system design |
+| **Data** | PostgreSQL, PostGIS, pgvector, query tuning, Redis, Kafka |
+| **AI** | RAG, hybrid search, BM25, cross-encoder reranking, semantic caching, multi-agent systems, text-to-SQL, LLM tool calling, GPT-4o, Gemini |
+| **Frontend** | React, Next.js, React Native, Expo, TanStack Router, TanStack Query, TanStack Form, Vite, Zod, Tailwind CSS |
+| **Cloud and DevOps** | AWS (SQS, S3, RDS, EC2, Lambda), Azure, Docker, Kubernetes, ArgoCD, Jenkins, CI/CD |
+| **Testing and monitoring** | RSpec, Minitest, Jest, Vitest, Playwright, React Testing Library, Testcontainers, k6, Datadog APM, Prometheus, Loki, Sentry |
 
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![Ruby](https://img.shields.io/badge/Ruby-CC342D?style=for-the-badge&logo=ruby&logoColor=white)
-![Rails](https://img.shields.io/badge/Rails-CC0000?style=for-the-badge&logo=ruby-on-rails&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+Currently learning: CQRS and event sourcing, cloud-native architecture, and advanced PostgreSQL query planning.
 
-**Backend:** Go, Ruby on Rails, Python, FastAPI, NestJS, PostgreSQL, Redis, Sidekiq, Kafka, REST APIs
-**Frontend:** React, Next.js, TypeScript, Tailwind CSS
-**Infrastructure:** AWS (S3, RDS, EC2, SQS, Lambda), Azure, Docker, Docker Compose, CI/CD
+## Articles
 
----
+50+ technical articles on [dev.to/rakno](https://dev.to/rakno). Selected:
 
-## Education & Certifications
+- [Postgres Won't Let Me Double-Book a Parking Slot: Exclusion Constraints in Practice](https://dev.to/rakno/postgres-wont-let-me-double-book-a-parking-slot-exclusion-constraints-in-practice-4aa5)
+- [At-Least-Once Means "Sometimes Twice": Idempotent Kafka Consumers With Redis and Postgres](https://dev.to/rakno/at-least-once-means-sometimes-twice-idempotent-kafka-consumers-with-redis-and-postgres-48ag)
+- [Money in a Parking App: Paise, Basis Points and a Ledger Postgres Won't Let You Edit](https://dev.to/rakno/money-in-a-parking-app-paise-basis-points-and-a-ledger-postgres-wont-let-you-edit-42ed)
+- [200 admins opened the dashboard at once. It took 9.8 seconds.](https://dev.to/rakno/200-admins-opened-the-dashboard-at-once-it-took-98-seconds-12g6)
+- [Your eval set is the product. The prompt is just this week's implementation.](https://dev.to/rakno/your-eval-set-is-the-product-the-prompt-is-just-this-weeks-implementation-34fi)
 
-**B.Tech, Computer & Communication Engineering** — Manipal University Jaipur · 2021 – 2025 · CGPA 8.44
+## Education and courses
 
-Certified in **Google Professional Cloud Security Engineer** and **AWS Security Specialty**, among others.
+**B.Tech, Computer and Communication Engineering**, Manipal University Jaipur, 2021 to 2025, CGPA 8.44
 
----
+Courses and certificates: Google Professional Cloud Security Engineer (Udemy course), AWS Certified Security Specialty (Udemy course), Oracle Cloud Infrastructure Foundations I (Oracle).
 
-## Currently Learning
+## Recognition
 
-- Distributed systems patterns (CQRS, event sourcing)
-- Kubernetes and cloud-native architecture
-- Advanced PostgreSQL optimization and query planning
+- Ace of Amber: H1 2026 and H2 2026
+- Performer of the Quarter (Pinnacle Award), Amber: Q2 2026 and Q3 2026
+- Ranked #1 on Amber's engineering team for delivery and defect metrics
 
----
+## Contact
 
-## Get in Touch
-
-**Open to:** backend and SDE roles, Go and Rails especially — performance work, platform and internal tooling, event-driven systems.
-
-**Based in** Pune, India. Open to Pune, Mumbai, Hyderabad, remote, and relocation.
-
-📧 **Email:** onkardeokate@gmail.com
-💼 **LinkedIn:** [linkedin.com/in/onkardeokate](https://linkedin.com/in/onkardeokate)
+- Email: onkardeokate@gmail.com
+- LinkedIn: [linkedin.com/in/onkardeokate](https://www.linkedin.com/in/onkardeokate/)
+- Articles: [dev.to/rakno](https://dev.to/rakno)
+- Languages: English, Hindi, Marathi
